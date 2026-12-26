@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدرسة العرب والنجاجرة الابتدائية الجديدة بالمراشدة</title>
+  <style>
+    :root {
+      --cream: #fbf5ea;
+      --cream-card: #fffdf8;
+      --crimson: #7f1622;
+      --crimson-dark: #570d16;
+      --gold: #c9972c;
+      --ink: #241819;
+      --muted: #665556;
+      --border: #e5d5c0;
+      --ok: #1f7a4c;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      padding-bottom: 84px;
+    }
+    .topbar {
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      color: #fff;
+      padding: 14px 16px 18px;
+      border-bottom: 4px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .signboard {
+      background: rgba(255, 253, 248, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .signboard h1 { margin: 0; font-size: 1.08rem; line-height: 1.45; }
+    .meta { font-size: 0.8rem; opacity: 0.92; margin-top: 4px; }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    button, .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #241819; }
+    .btn-light { background: #fff; color: var(--crimson-dark); }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .container { max-width: 900px; margin: 0 auto; padding: 14px; }
+    .banner-hero {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-right: 6px solid var(--crimson);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .stars { color: var(--gold); font-weight: 800; }
+    .grid-icons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+    .tile {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .tile:active { transform: scale(0.98); }
+    .tile .ico { font-size: 1.7rem; display: block; margin-bottom: 6px; }
+    .tile .lbl { font-weight: 800; font-size: 0.92rem; color: var(--crimson-dark); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2, .card h3 { margin: 0 0 8px; color: var(--crimson); }
+    .timeline-item {
+      border-right: 3px solid var(--gold);
+      padding: 6px 12px 6px 0;
+      margin: 8px 0;
+    }
+    .pill {
+      display: inline-block;
+      background: #f5e6d3;
+      color: var(--crimson-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 2px;
+    }
+    .lesson-box p { line-height: 1.85; margin: 8px 0; }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      margin: 6px 0;
+      background: #f8efe4;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .quiz-opt.correct { background: #dcfce7; border-color: var(--ok); }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #b91c1c; }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--crimson);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      z-index: 40;
+      border-top: 3px solid var(--gold);
+    }
+    .nav-btn {
+      background: transparent;
+      color: #ffe9ec;
+      border-radius: 0;
+      padding: 8px 2px;
+      font-size: 0.7rem;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .nav-btn.active { background: var(--crimson-dark); color: #fff; box-shadow: inset 0 3px 0 var(--gold); }
+    .footer-sign {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 20px 0 10px;
+      font-weight: 700;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+      margin: 6px 0;
+    }
+    .video-note {
+      background: #fff7ed;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="signboard">
+      <h1>مدرسة العرب والنجاجرة الابتدائية الجديدة بالمراشدة</h1>
+      <div class="meta">مديرية قنا • إدارة الوقف التعليمية • رقم تعريفي: ٢٧١٤٩٩٢ • مبادرة حياة كريمة</div>
+    </div>
+    <div class="controls-row">
+      <button class="btn-gold" id="modeBtn" onclick="toggleMode()">نسخة العيلة</button>
+      <button class="btn-light" onclick="testAudio()">🔊 اختبار صوت</button>
+      <span class="pill" id="starsBadge">⭐ 0 نجمة</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="banner-hero" id="heroBanner"></div>
+
+    <div class="grid-icons">
+      <div class="tile" onclick="openTab('day')"><span class="ico">🌅</span><span class="lbl">اليوم الدراسي</span></div>
+      <div class="tile" onclick="openTab('curriculum')"><span class="ico">📚</span><span class="lbl">المنهج 2026</span></div>
+      <div class="tile" onclick="openTab('games')"><span class="ico">🎮</span><span class="lbl">الألعاب والنجوم</span></div>
+      <div class="tile" onclick="openTab('quran')"><span class="ico">📖</span><span class="lbl">جزء عم</span></div>
+      <div class="tile" onclick="openTab('school')"><span class="ico">🏫</span><span class="lbl">المدرسة والأدوار</span></div>
+      <div class="tile" onclick="openTab('videos')"><span class="ico">🎬</span><span class="lbl">فيديوهات المدرسة</span></div>
+      <div class="tile" onclick="openTab('install')"><span class="ico">📲</span><span class="lbl">حمّل وثبّت</span></div>
+    </div>
+
+    <!-- اليوم الدراسي -->
+    <section id="day" class="section active">
+      <div class="card">
+        <h2>جدول اليوم الدراسي (يبدأ ٨:٠٠ صباحًا)</h2>
+        <button class="btn-crimson" onclick="playSectionAudio('day', this.dataset.txt)" data-txt="اليوم الدراسي يبدأ الساعة الثامنة صباحًا بطابور الصباح والشنط على الأرض، ورياض الأطفال يذهبون لفصولهم مباشرة.">🎧 استمع لمقدمة اليوم</button>
+        <div class="timeline-item"><strong>٨:٠٠ ص — الطابور والإذاعة:</strong> الكبار في الطابور والشنط على الأرض، تمارين صباح، إذاعة مدرسية، تحية العلم، نشيد بلادي، وكلمة المدير بالمايك. رياض الأطفال يتوجهون لفصولهم مباشرة.</div>
+        <div class="timeline-item"><strong>الحصص الأولى:</strong> شرح تفاعلي، دفاتر، وتوزيع بسكوت التغذية المدرسية.</div>
+        <div class="timeline-item"><strong>الفسحة:</strong> شراء حلويات وبسكوت من البياعين خارج السور ولعب في الحوش الرملي الكبير، ملعب الكورة، والملاهي الصغيرة.</div>
+        <div class="timeline-item"><strong>نهاية اليوم:</strong> مراجعة سريعة، تكريم المتفوقين، وتوزيع شهادات ونجوم.</div>
+      </div>
+    </section>
+
+    <!-- المنهج -->
+    <section id="curriculum" class="section">
+      <div class="card">
+        <h2>منهج مصر الحديث ٢٠٢٦ (KG1 – ٦ ابتدائي)</h2>
+        <label>اختر الصف:</label>
+        <select id="gradeSelect" onchange="renderSubjects()"></select>
+        <label>اختر المادة:</label>
+        <select id="subjectSelect" onchange="renderLesson()"></select>
+      </div>
+      <div class="card lesson-box" id="lessonContainer"></div>
+    </section>
+
+    <!-- الألعاب -->
+    <section id="games" class="section">
+      <div class="card">
+        <h2>لعبة مراجعة سريعة وجمع النجوم</h2>
+        <div id="gameArea"></div>
+      </div>
+    </section>
+
+    <!-- القرآن -->
+    <section id="quran" class="section">
+      <div class="card">
+        <h2>تحفيظ جزء عم (من النبأ إلى الناس)</h2>
+        <p class="meta">بصوت الشيخ مشاري العفاسي عبر رابط صوت مباشر (<code>cdn.islamic.network</code>) — بدون توليد MP3 محلي.</p>
+        <label>اختر السورة:</label>
+        <select id="surahSelect" onchange="loadSurah()"></select>
+        <audio id="quranPlayer" controls style="width:100%; margin-top:10px;"></audio>
+      </div>
+    </section>
+
+    <!-- المدرسة -->
+    <section id="school" class="section">
+      <div class="card">
+        <h2>مبنى المدرسة والأدوار</h2>
+        <p><span class="pill">بوابة حديد وسور</span><span class="pill">حوش رملي كبير</span><span class="pill">ملعب كورة</span><span class="pill">ملاهي صغيرة</span></p>
+        <ul>
+          <li><strong>الدور الأرضي:</strong> مكتب المدير، KG1، KG2.</li>
+          <li><strong>الدور الأول:</strong> الصف الأول الابتدائي، الصف الثاني الابتدائي.</li>
+          <li><strong>الدور الثاني:</strong> الصف الثالث الابتدائي، الصف الرابع الابتدائي.</li>
+          <li><strong>الدور الثالث:</strong> الصف الخامس الابتدائي، الصف السادس الابتدائي.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>إدارة المدرسة وهيئة التدريس</h2>
+        <p><strong>المدير:</strong> أستاذ محمد علي الضوي</p>
+        <p><strong>المدرسون:</strong> عزيزة، إيمان شوره عباس، منى أحمد محمد، أحمد خليفة، شحاتة، لطفي، ممدوح، منتصر.</p>
+      </div>
+    </section>
+
+    <!-- الفيديوهات -->
+    <section id="videos" class="section">
+      <div class="card">
+        <h2>فيديوهات المدرسة من فيسبوك</h2>
+        <div class="video-note">ملحوظة: روابط مشاركة فيسبوك تمنع أحيانًا التشغيل المباشر داخل إطار مضمّن على GitHub Pages، لذلك تم توفير زر فتح مباشر لكل فيديو.</div>
+        <div class="card"><strong>كلمة المدير في الطابور</strong><br><a class="btn btn-crimson" target="_blank" rel="noopener" href="https://www.facebook.com/share/v/1Fk93XLvDf/">فتح الفيديو على فيسبوك</a></div>
+        <div class="card"><strong>تكريم أوائل الرياضيات</strong><br><a class="btn btn-crimson" target="_blank" rel="noopener" href="https://www.facebook.com/share/v/1AV4WFJo4N/">فتح الفيديو على فيسبوك</a></div>
+        <div class="card"><strong>بداية العام الدراسي</strong><br><a class="btn btn-crimson" target="_blank" rel="noopener" href="https://www.facebook.com/share/v/1Ei3z9WhJN/">فتح الفيديو على فيسبوك</a></div>
+        <div class="card"><strong>احتفالية عيد الطفولة</strong><br><a class="btn btn-crimson" target="_blank" rel="noopener" href="https://www.facebook.com/share/v/1dnF7oFeAM/">فتح الفيديو على فيسبوك</a></div>
+      </div>
+    </section>
+
+    <!-- التحميل ولوحة التحكم -->
+    <section id="install" class="section">
+      <div class="card">
+        <h2>تثبيت التطبيق على الشاشة الرئيسية (GitHub Pages)</h2>
+        <ol>
+          <li>ارفع <code>index.html</code> وملفات الصوت (مثل <code>audio/day.mp3</code>) في نفس مستودع GitHub وفعّل GitHub Pages.</li>
+          <li>افتح الرابط في Chrome على أندرويد أو Safari على آيفون.</li>
+          <li>اضغط القائمة ثم <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>لوحة التحكم (محمية)</h2>
+        <input type="password" id="adminPass" placeholder="أدخل كلمة المرور" />
+        <button class="btn-crimson" onclick="unlockAdmin()">دخول لوحة التحكم</button>
+        <div id="adminPanel" style="display:none; margin-top:12px;">
+          <p class="pill">تم التحقق</p>
+          <button class="btn-gold" onclick="addStars(10)">إضافة ١٠ نجوم تجريبية</button>
+          <button class="btn-light" onclick="resetStars()">تصفير النجوم</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-sign">إعداد التطبيق التجريبي Moustafa Embaby</div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="day" onclick="openTab('day')">🌅<span>اليوم</span></button>
+    <button class="nav-btn" data-tab="curriculum" onclick="openTab('curriculum')">📚<span>المنهج</span></button>
+    <button class="nav-btn" data-tab="games" onclick="openTab('games')">🎮<span>الألعاب</span></button>
+    <button class="nav-btn" data-tab="quran" onclick="openTab('quran')">📖<span>القرآن</span></button>
+    <button class="nav-btn" data-tab="school" onclick="openTab('school')">🏫<span>المدرسة</span></button>
+    <button class="nav-btn" data-tab="videos" onclick="openTab('videos')">🎬<span>فيديوهات</span></button>
+    <button class="nav-btn" data-tab="install" onclick="openTab('install')">📲<span>حمّل</span></button>
+  </nav>
+
+  <audio id="sectionAudio"></audio>
+
+  <script>
+    const FAMILY_HEROES = "ملك مصطفى محمود إمبابي (٤ سنين ونص في الحضانة وهي الملكة)، شمس، فيروز، رودي، كامل حسين (سنة أولى)، يوسف موسى، نجار، طه حسين، محمد بحشمت، مريم، ومحمد بعز.";
+    const AUDIO_FILES = {
+      welcome: "audio/welcome.mp3",
+      day: "audio/day.mp3",
+      curriculum: "audio/curriculum.mp3",
+      games: "audio/games.mp3",
+      school: "audio/school.mp3",
+      videos: "audio/videos.mp3"
+    };
+
+    const CURRICULUM = {
+      "KG1": {
+        "عربي": {
+          title: "حرف الألف (أ) وصوته مع الحركات",
+          explain: "يا بطل بص على حرف الألف: واقف مظبوط زي العمود وعليه همزة. لما نفتح بوقنا نقول (أَ) زي أرنب، ولما نضم شفايفنا نقول (أُ) زي أُذن، ولما نكسر لتحت نقول (إِ) زي إبرة. الصوت هو اللي بيعرفنا الكلمة قبل ما نقراها.",
+          example: "١) انطق أَ + سَ + د = أسد. ٢) ابدأ بالصوت الأول: أُ + ذُ + ن = أُذن. ٣) إِ + بْ + رَ + ة = إبرة.",
+          activity: "هات ورقة وقلم ألوان، ارسم أرنبًا واكتب تحته حرف (أ) بالأحمر، وقول بصوت عالي ٣ كلمات تبدأ بالألف.",
+          q: "أي كلمة تبدأ بصوت (إِ) المكسور؟",
+          opts: ["إبرة", "أسد", "أُذن"],
+          ans: 0
+        },
+        "حساب": {
+          title: "العد من ١ إلى ٥ وربط العدد بالشيء",
+          explain: "العد مش مجرد حفظ أغنية؛ العد يعني كل ما أشاور على حاجة أقول رقم واحد بس. لو قدامنا تفاحتين بنلمس الأولى ونقول ١، والتانية ونقول ٢، وبكده نعرف إن المجموع ٢.",
+          example: "١) رص ٣ أقلام جنب بعض. ٢) المس القلم الأول: ١. ٣) الثاني: ٢. ٤) الثالث: ٣. يبقى العدد الكلي ٣.",
+          activity: "اجمع ٤ حبات فول أو حصى صغيرة على الترابيزة وعدهم واحدة واحدة بصوت واضح.",
+          q: "لو معاك تفاحة واحدة وأخدنا كمان واحدة، يبقى معاك كام؟",
+          opts: ["١", "٢", "٤"],
+          ans: 1
+        },
+        "اكتشف": {
+          title: "أنا وأعضاء جسمي",
+          explain: "ربنا إدانا جسم جميل كل حتة فيه ليها شغلانة. العين بنشوف بيها، الأذن بنسمع بيها، الأنف بنشم بيه، واليدين بنمسك بيهم ونلعب ونكتب.",
+          example: "١) عايز تسمع صوت الجرس؟ يبقى الأذن. ٢) عايز تشوف ألوان العلم؟ يبقى العين. ٣) عايز تمسك الكرة؟ يبقى اليد.",
+          activity: "لعبة المرآة: اقف قدام المراية وشاور على عينك وأنِفك وفمك وقول وظيفة كل واحد.",
+          q: "ما العضو المسؤول عن السمع؟",
+          opts: ["العين", "الأذن", "القدم"],
+          ans: 1
+        }
+      },
+      "KG2": {
+        "عربي": {
+          title: "حرف الباء (ب) في أول ووسط وآخر الكلمة",
+          explain: "حرف الباء شبه الطبق وتحته نقطة واحدة. شكله بيتغير شوية حسب مكانه: في الأول يمد إيده للي بعده زي (بطة)، وفي النص يمسك من اليمين والشمال زي (حبل)، وفي الآخر يقفل الطبق زي (كتاب).",
+          example: "١) أول الكلمة: بـ + طة = بطة. ٢) وسط الكلمة: حـ + بـ + ل = حبل. ٣) آخر الكلمة: كتا + ب = كتاب.",
+          activity: "اطلب من ماما أو بابا يكتبوا ٣ كلمات (باب، لبن، بيت) وحوط على حرف الباء في كل واحدة.",
+          q: "أين يقع حرف الباء في كلمة (حبل)؟",
+          opts: ["أول الكلمة", "وسط الكلمة", "آخر الكلمة"],
+          ans: 1
+        },
+        "حساب": {
+          title: "الأعداد من ١ إلى ١٠ والمقارنة (أكبر من / أقل من)",
+          explain: "لما نقارن بين مجموعتين، بنشوف مين اللي فيه عناصر أكتر. المجموعة اللي فيها حاجات أكتر هي الأكبر، واللي فيها أقل هي الأصغر.",
+          example: "١) عد المجموعة الأولى: ٧ كرات. ٢) عد المجموعة الثانية: ٤ كرات. ٣) ٧ أكبر من ٤.",
+          activity: "حط في إيدك اليمين ٦ أزرار وفي الشمال ٩ أزرار، وقول مين الأكبر ومين الأصغر.",
+          q: "أي عدد أكبر من ٥؟",
+          opts: ["٣", "٨", "٢"],
+          ans: 1
+        },
+        "اكتشف": {
+          title: "الليل والنهار والاحتياجات الأساسية",
+          explain: "في النهار الشمس بتنور الدنيا ونروح المدرسة ونلعب، وفي الليل القمر والنجوم يظهروا وبننام عشان نرتاح. وكل كائن حي محتاج مية وأكل وهواء ومكان يعيش فيه.",
+          example: "١) شفت الشمس في السما؟ ده نهار. ٢) شفت نجوم والجو هادي؟ ده ليل. ٣) زرعة من غير مية تدبل.",
+          activity: "اقسم ورقة نصين: ارسم في النص الأول شمس وكتاب، وفي النص التاني هلال وسرير.",
+          q: "ما الذي نراه غالبًا في السماء أثناء النهار؟",
+          opts: ["الشمس", "القمر فقط", "النجوم بكثرة"],
+          ans: 0
+        }
+      },
+      "أولى ابتدائي": {
+        "عربي": {
+          title: "المد بالألف والفرق بين الحركة والمد",
+          explain: "المد بالألف صوت طويل بنمط فيه الفتحة، ومش بيكون عليه همزة ولا حركة. الحرف اللي قبله لازم يكون عليه فتحة وده اسمه (الممدود)، زي (با) في كلمة باب.",
+          example: "١) لاحظ كلمة (كتاب): الحرف الممدود هو (تـ) وعليه فتحة، وبعده ألف مد. ٢) انطقها بمد واضح: كـ - تا - ب.",
+          activity: "اكتب ٥ كلمات فيها مد بالألف (كتاب، قلم، باب، تاج، سحاب) وحدد الحرف الممدود في كل كلمة.",
+          q: "ما الكلمة التي تحتوي على مد بالألف؟",
+          opts: ["كتاب", "بيت", "أسد"],
+          ans: 0
+        },
+        "حساب": {
+          title: "الجمع والطرح حتى ٢٠ بالعد التصاعدي والتنازلي",
+          explain: "في الجمع بنحط الكبير في دماغنا ونعد لقدام، وفي الطرح بنبدأ بالكبير ونرجع لورا حسب العدد اللي بنشيله. التركيز في الخطوة الأولى بيمنع الغلط.",
+          example: "١) جمع: ٩ + ٤ = حط ٩ وعد ١٠، ١١، ١٢، ١٣ -> الناتج ١٣. ٢) طرح: ١٢ - ٥ = ارجع ٥ خطوات من ١٢ -> الناتج ٧.",
+          activity: "حل مسألتين في كراستك: ١١ + ٣ و ١٥ - ٦ واشرح لحد في البيت عملت إيه.",
+          q: "ما ناتج ١٤ - ٦؟",
+          opts: ["٧", "٨", "٩"],
+          ans: 1
+        },
+        "رياضيات": {
+          title: "التمثيل البياني بالصور البسيطة",
+          explain: "الجدول والصور بيسهلوا علينا نفهم أعداد حاجات كتير بنظرة واحدة. كل صورة أو دايرة بتمثل عنصر واحد، وبنعدهم عشان نعرف مين الأكثر ومين الأقل.",
+          example: "١) لو فاكهة المانجا قدامها ٤ صور والتفاح قدامه ٢. ٢) الفرق بينهما ٤ - ٢ = ٢. ٣) المانجا هي الأكثر.",
+          activity: "اسأل ٤ أفراد من أسرتك عن لونهم المفضل واعمل جدول صغير بعلامات (/) لكل لون.",
+          q: "إذا كان عدد التلاميذ في فصل أ هو ٩ وفي فصل ب هو ٦، فما الفرق؟",
+          opts: ["٢", "٣", "١٥"],
+          ans: 1
+        },
+        "دين": {
+          title: "آداب الطعام والبدء ببسم الله",
+          explain: "قبل ما ناكل لازم نغسل إيدينا ونقول (بسم الله)، وناكل بإيدينا اليمين ومن قدامنا، وبعد ما نخلص نقول (الحمد لله) شكرًا لربنا على النعمة.",
+          example: "١) اغسل يديك بالماء والصابون. ٢) قل: بسم الله. ٣) كل من أمامك باليمين ثم قل: الحمد لله.",
+          activity: "التزم بقول (بسم الله) قبل الفطار و(الحمد لله) بعده لمدة يومين وعلّم أختك أو أخوك.",
+          q: "ماذا نقول قبل البدء في الطعام؟",
+          opts: ["بسم الله", "السلام عليكم", "سبحان الله"],
+          ans: 0
+        },
+        "اكتشف": {
+          title: "النباتات وأجزاؤها وكيف تنمو",
+          explain: "النبات كائن حي محتاج تربة ومية وضوء شمس عشان يكبر. ليه أجزاء مهمة: الجذور تحت الأرض بتشرب المية، والساق بيشيل المية لفوق، والأوراق بتعمل الأكل.",
+          example: "١) ضع بذرة في قطن مبلل. ٢) عرّضها لضوء مناسب. ٣) ستظهر الجذور أولًا ثم الساق والأوراق.",
+          activity: "راقب نبتة في البيت أو في الحقل وسجّل في ملاحظة قصيرة هل تربتها رطبة أم جافة.",
+          q: "أي جزء من النبات يمتص الماء من التربة؟",
+          opts: ["الجذور", "الزهرة", "الثمرة"],
+          ans: 0
+        }
+      },
+      "تانية ابتدائي": {
+        "عربي": {
+          title: "اللام الشمسية واللام القمرية في القراءة والكتابة",
+          explain: "الألف واللام لما يدخلوا على الكلمة ليهم شكلين: اللام القمرية بتتنطق بوضوح وعليها سكون (زي القمر والكتاب)، واللام الشمسية بتتكتب ومش بتتنطق واللي بعدها عليه شدة (زي الشمس والسمك).",
+          example: "١) جرب تنطق (الـ + شمس): لسانك هيتزحلق على الشين المشددة -> لام شمسية. ٢) جرب تنطق (الـ + باب): اللام واضحة وساكنة -> لام قمرية.",
+          activity: "اكتب ٦ كلمات من كراستك أو من الشارع (المدرسة، الشمس، النور، الفصل، الطريق، الباب) وصنّفهم في عمودين: شمسية وقمرية.",
+          q: "أي كلمة تحتوي على لام شمسية؟",
+          opts: ["الشمس", "الكتاب", "القلم"],
+          ans: 0
+        },
+        "رياضيات": {
+          title: "القيمة المكانية والجمع بإعادة التجميع (حتى ١٠٠)",
+          explain: "الرقم حسب بيته قيمته بتتغير: في الآحاد يفضل زي ما هو، وفي العشرات نضربه في ١٠. ولما نجمع آحاد ويطلع أكتر من ٩، بنكتب رقم الآحاد ونرحّل العشرات للخانة اللي بعدها.",
+          example: "١) اجمع ٤٨ + ٢٧: آحاد ٨ + ٧ = ١٥ (نكتب ٥ ونرحّل ١ للعشرات). ٢) عشرات ١ + ٤ + ٢ = ٧. ٣) الناتج ٧٥.",
+          activity: "اكتب عددين من رقمين (مثلاً ٣٦ و١٩) واطلب من حد يطلع قيمة كل رقم قبل ما تجمعهم.",
+          q: "ما قيمة الرقم ٦ في العدد ٦٤؟",
+          opts: ["٦", "٦٠", "٤"],
+          ans: 1
+        },
+        "دين": {
+          title: "الصدق والأمانة في التعامل اليومي",
+          explain: "الصدق يعني نقول الحقيقة حتى لو غلطنا، والأمانة يعني نحافظ على حاجة مش بتاعتنا ونرجعها لصاحبها سليمة. دول صفتين بيخلوا الناس تحبك وتثق فيك.",
+          example: "١) لو كسرت كوب بالخطأ: تقول الحقيقة وتعتذر بدل ما تكدب. ٢) لو زميلك ساب قلمه على الديسك: تحطه في شنطته أو تسلمهوله.",
+          activity: "احكِ لأسرتك موقف واحد طبّقت فيه الأمانة أو الصدق خلال الأسبوع ده.",
+          q: "ما التصرف الصحيح إذا وجدت قلم زميلك في الفصل؟",
+          opts: ["أحتفظ به لنفسي", "أعيده إليه أو أخبر المعلم", "أرميه في السلة"],
+          ans: 1
+        },
+        "اكتشف": {
+          title: "حالات الماء (صلب، سائل، غاز) في حياتنا",
+          explain: "المية بتتغير من شكل للتاني حسب الحرارة: في الفريزر تبقى تلج (صلب)، وفي الكوباية أو الترعة مية (سائل)، ولما تغلي على النار يطلع بخار (غاز).",
+          example: "١) مكعب تلج سبته في طبق شوية -> يسيح ويبقى سائل. ٢) مية بتغلي في غلاية -> يطلع بخار.",
+          activity: "راقب قطرات مية على غطاء إناء أو زجاجة باردة في حر الصيف واكتب إيه اللي حصل.",
+          q: "ما الحالة التي يكون عليها الماء عندما يتجمد في الفريزر؟",
+          opts: ["صلبة", "غازية", "بخار"],
+          ans: 0
+        }
+      },
+      "تالتة ابتدائي": {
+        "عربي": {
+          title: "أنواع الكلمة (اسم، فعل، حرف) وكيف نفرق بينهم",
+          explain: "أي كلمة في العربي يا إما اسم (إنسان، حيوان، نبات، جماد، صفة وبيقبل أل أو التنوين)، يا إما فعل (حاجة بتحصل في ماضي أو مضارع أو أمر)، يا إما حرف (ملوش معنى لوحده زي في ومن وإلى).",
+          example: "١) كلمة (يكتب): تدل على حدث مستمر -> فعل. ٢) كلمة (المدرسة): فيها (أل) -> اسم. ٣) كلمة (إلى): حرف جر.",
+          activity: "استخرج من فقرة قصيرة في كتابك ٣ أسماء و٣ أفعال وحرفين في جدول من ٣ خانات.",
+          q: "أي كلمة مما يلي تُعد فعلًا؟",
+          opts: ["زرع", "حقل", "على"],
+          ans: 0
+        },
+        "رياضيات": {
+          title: "مفهوم الضرب كجمع متكرر وجداول البداية",
+          explain: "الضرب اختصار للجمع المتكرر لما المجموعات تكون قد بعض. بدل ما أجمع ٤ + ٤ + ٤، أقول ٣ مجموعات في ٤ يعني ٣ × ٤.",
+          example: "١) ٤ صفوف من الأشجار، في كل صف ٣ شجرات. ٢) ٣ + ٣ + ٣ + ٣ = ١٢. ٣) إذن ٤ × ٣ = ١٢.",
+          activity: "رتب ٦ أكواب أو أزرار في صفين متساويين واكتب جملة الضرب اللي بتعبر عنهم.",
+          q: "ما جملة الضرب التي تعبر عن (٥ + ٥ + ٥)؟",
+          opts: ["٥ × ٣", "٥ + ٣", "٥ - ٣"],
+          ans: 0
+        },
+        "دين": {
+          title: "بر الوالدين وحسن صحبتهما",
+          explain: "بر الوالدين يعني نسمع كلامهم في الخير، ونتكلم معاهم بصوت هادي ومهذب، ونساعدهم في البيت، وندعيلهم دايمًا في الصلاة وبعدها.",
+          example: "١) بابا أو ماما طلبوا منك تجيب حاجة -> ترد بسرعة وبأدب. ٢) وقت المذاكرة أو الراحة -> تحافظ على هدوء البيت.",
+          activity: "اكتب دعاءً قصيرًا لوالديك في ورقة وعلّقه في مكان تشوفه كل يوم.",
+          q: "من صور بر الوالدين:",
+          opts: ["رفع الصوت عند النقاش", "الاستماع لهما والدعاء لهما", "تجاهل طلباتهما"],
+          ans: 1
+        },
+        "علوم": {
+          title: "القوى والحركة (الدفع والسحب)",
+          explain: "عشان نحرك جسم ساكن أو نوقف جسم متحرك محتاجين قوة. القوة ممكن تكون دفع (تبعد الحاجة عنك زي زق الكرة) أو سحب (تقربها ليك زي شد الحبل أو فتح الدرج).",
+          example: "١) فتح باب الفصل للداخل = سحب. ٢) ركل الكرة بالقدم = دفع. ٣) إيقاف الكرة بيدك = قوة توقف الحركة.",
+          activity: "جرّب ٣ حركات في البيت (فتح شنطة، زق كرسي، قفل باب) واكتب جنب كل واحدة: دفع أو سحب.",
+          q: "ركل الكرة بالقدم يُعد مثالًا على قوة:",
+          opts: ["الدفع", "السحب", "الجاذبية فقط"],
+          ans: 0
+        }
+      },
+      "رابعة ابتدائي": {
+        "عربي": {
+          title: "الجملة الاسمية والجملة الفعلية (المبتدأ والخبر / الفعل والفاعل)",
+          explain: "أي جملة مفيدة في العربي بتبدأ بحاجة من اتنين: لو بدأت باسم تبقى جملة اسمية وليها ركنين أساسيين هما (المبتدأ والخبر)، ولو بدأت بفعل تبقى جملة فعلية وليها (فعل وفاعل). عشان تطلع الخبر صح اسأل المبتدأ: ماله؟",
+          example: "١) جملة (الفلاحُ نشيطٌ): بدأت باسم (الفلاحُ) -> مبتدأ، واسأل: ماله؟ نشيطٌ -> خبر. ٢) جملة (زرعَ الفلاحُ القمحَ): بدأت بفعل (زرعَ) -> فعل، ومن الذي زرع؟ الفلاحُ -> فاعل.",
+          activity: "اكتب ٤ جمل عن مدرستك أو أرضك في قنا، وحدد في كل جملة نوعها وركنيها الأساسيين.",
+          q: "ما إعراب كلمة (المعلمُ) في جملة: (المعلمُ مخلصٌ)؟",
+          opts: ["مبتدأ مرفوع", "فاعل مرفوع", "حرف جر"],
+          ans: 0
+        },
+        "رياضيات": {
+          title: "الأعداد الكبيرة والصيغ المختلفة (القياسية، اللفظية، الممتدة)",
+          explain: "في الأعداد الكبيرة بنقسم الأرقام كل ٣ خانات من اليمين عشان نقرأها بسهولة (وحدات، ألوف، ملايين). الصيغة القياسية هي الأرقام العادية، والممتدة بنفك فيها كل رقم حسب قيمته المكانية.",
+          example: "١) العدد ٣٬٤٢٥ في الصيغة الممتدة = ٣٠٠٠ + ٤٠٠ + ٢٠ + ٥. ٢) بالصيغة اللفظية: ثلاثة آلاف وأربع مئة وخمسة وعشرون.",
+          activity: "اكتب عددًا من ٤ أرقام من عندك، وحوله لصيغة ممتدة وصيغة لفظية في كراستك.",
+          q: "أي صيغة تمثل العدد (٥٠٦) بالصيغة الممتدة؟",
+          opts: ["٥٠٠ + ٦", "٥٠ + ٦", "٥٠٠ + ٦٠ + ٦"],
+          ans: 0
+        },
+        "علوم": {
+          title: "التكيف والبقاء في النباتات والحيوانات",
+          explain: "الكائنات الحية بتطوّر صفات تساعدها تعيش في بيئتها، وده اسمه التكيف: إما تركيبي (في شكل الجسم زي الجذور الطويلة أو الفراء الكثيف) أو سلوكي (في التصرف زي الهجرة أو البحث عن الظل).",
+          example: "١) شجرة السنط ليها جذور وتدية طويلة توصل للمياه الجوفية -> تكيف تركيبي. ٢) حيوان يختبئ في الجحر وقت الظهيرة الحارة -> تكيف سلوكي.",
+          activity: "اختر نباتًا أو حيوانًا تعرفه في بيئتك واكتب تكيفًا تركيبيًا واحدًا وتكيفًا سلوكيًا واحدًا له.",
+          q: "اختباء الحيوان في الظل وقت شدة الحر يُعد تكيفًا:",
+          opts: ["سلوكيًا", "تركيبيًا", "هندسيًا"],
+          ans: 0
+        },
+        "دراسات": {
+          title: "أدوات تحديد المواقع (الخريطة والصور الجوية والفضائية)",
+          explain: "عشان نعرف مكان أي بلد أو قرية بنستخدم الخريطة أو الصور الجوية (بتتصور بالطائرات) أو الفضائية (بالأقمار الصناعية وبتغطي مساحات أكبر وأدق). ولازم دايمًا نبص على مفتاح الخريطة ووردة البوصلة.",
+          example: "١) عايز تشوف محافظات الصعيد كاملة من فوق بدقة عالية -> صورة فضائية. ٢) عايز تقيس المسافة بين قريتين بمقياس رسم -> خريطة.",
+          activity: "ارسم كروكي بسيط للطريق من بيتك للمدرسة وحدد عليه الاتجاهات الأربعة (شمال، جنوب، شرق، غرب).",
+          q: "ما الأداة التي تلتقط صورًا لمساحات واسعة جدًا عبر الأقمار الصناعية؟",
+          opts: ["الصور الفضائية", "العدسة المكبرة", "المسطرة"],
+          ans: 0
+        },
+        "دين": {
+          title: "الإيمان بالله ورسله وأثره في العمل",
+          explain: "الإيمان الحقيقي مش كلام وبس؛ ده بيظهر في إتقانك لشغلك، وأمانتك، ورحمتك بالناس. ربنا بيحب العامل اللي يتقن صنعته حتى لو بسيطة.",
+          example: "١) طالب يذاكر بصدق ويحل واجبه بنفسه. ٢) مزارع يراعي مواعيد الري ويحافظ على أرضه من الإسراف.",
+          activity: "سجّل عملًا واحدًا أتقنته اليوم وقول لماذا هو مهم.",
+          q: "من مظاهر الإيمان في الحياة اليومية:",
+          opts: ["إتقان العمل والأمانة", "إهمال الواجبات", "الغش في الامتحان"],
+          ans: 0
+        }
+      },
+      "خامسة ابتدائي": {
+        "عربي": {
+          title: "المفعول به وإعرابه في الجملة الفعلية",
+          explain: "الجملة الفعلية فيها فعل وفاعل، وأحيانًا ييجي (مفعول به) وهو الاسم اللي وقع عليه فعل الفاعل. عشان تطلعه بسهولة اسأل الفعل والفاعل: ماذا؟",
+          example: "١) جملة (كتبَ التلميذُ الدرسَ): كتبَ (فعل)، من كتب؟ التلميذُ (فاعل)، ماذا كتب؟ الدرسَ (مفعول به منصوب).",
+          activity: "استخرج المفعول به من ٣ جمل تكتبها عن القراءة أو الزراعة أو الرياضة.",
+          q: "ما إعراب كلمة (الكتابَ) في جملة: (قرأَ محمودٌ الكتابَ)؟",
+          opts: ["مفعول به منصوب", "مبتدأ مرفوع", "حرف جر"],
+          ans: 0
+        },
+        "رياضيات": {
+          title: "الكسور العشرية والجمع والطرح بدقة",
+          explain: "الكسور العشرية بتستخدم العلامة العشرية عشان تعبر عن أجزاء من الواحد (جزء من عشرة، جزء من مئة). أهم قاعدة في الجمع والطرح: ساوي الخانات وحط العلامة تحت العلامة.",
+          example: "١) اجمع ١.٢٥ + ٢.٤٠: الأجزاء ٠.٢٥ + ٠.٤٠ = ٠.٦٥. ٢) الأعداد الصحيحة ١ + ٢ = ٣. ٣) الناتج ٣.٦٥.",
+          activity: "احسب مجموع سعرين بسيطين (مثلاً ١٢.٥ جنيه + ٧.٥ جنيه) وتأكد من الناتج.",
+          q: "ما ناتج ٣.٥ + ١.٢؟",
+          opts: ["٤.٧", "٤.٣", "٥.٧"],
+          ans: 0
+        },
+        "علوم": {
+          title: "انتقال الطاقة في النظام البيئي والسلاسل الغذائية",
+          explain: "الشمس هي المصدر الأساسي للطاقة لمعظم الكائنات. النباتات (منتجات) بتعمل غذاءها بنفسها، والحيوانات اللي بتاكل النبات (مستهلك أولي)، وبعدين الكائنات المحللة بترجع العناصر للتربة.",
+          example: "١) عشب (منتج) -> أرنب (مستهلك أولي) -> ثعلب (مستهلك ثانوي). ٢) عند الموت تعمل المحللات على إعادة المغذيات للتربة.",
+          activity: "كوّن سلسلة غذائية من ٣ كائنات تعيش في بيئة زراعية أو نهرية واكتب دور كل كائن.",
+          q: "ما الكائن الذي يُعد (منتجًا) في السلسلة الغذائية؟",
+          opts: ["النبات الأخضر", "الأرنب", "الصقر"],
+          ans: 0
+        },
+        "دراسات": {
+          title: "موقع مصر وأهمية نهر النيل في قيام الحضارة",
+          explain: "مصر ليها موقع جغرافي مميز يربط بين قارات العالم، ونهر النيل كان شريان الحياة اللي جمع الناس حواليه، وعلّمهم الزراعة والري والقياس وتنظيم المجتمع.",
+          example: "١) وفّر النيل مياه الري للسهول الفيضية. ٢) شجّع الاستقرار وبناء القرى والمدن والآثار.",
+          activity: "اكتب ٣ جمل تشرح فيها كيف ساعد نهر النيل على استقرار المصريين قديمًا وحديثًا.",
+          q: "ما العامل الأساسي الذي ساعد على قيام الزراعة واستقرار المصري القديم؟",
+          opts: ["نهر النيل", "الجبال العالية فقط", "الصحاري الجرداء"],
+          ans: 0
+        },
+        "دين": {
+          title: "الزكاة والصدقة وأثرهما في التكافل الاجتماعي",
+          explain: "الصدقة والزكاة مش مجرد فلوس بتخرج من إيدك؛ دول بيطهروا النفس ويساعدوا المحتاجين ويبنوا مجتمع متماسك، وممكن تكون بالكلمة الطيبة أو المساعدة أو إماطة الأذى.",
+          example: "١) مساعدة أسرة محتاجة في موسم الشتاء. ٢) إزالة حجر أو شوك من طريق المارة.",
+          activity: "نفّذ عملًا تطوعيًا بسيطًا في بيتك أو حيك وسجّل أثره على من حولك.",
+          q: "أي مما يلي يُعد من صور الصدقة؟",
+          opts: ["إماطة الأذى عن الطريق", "إساءة الجار", "إهدار الطعام"],
+          ans: 0
+        }
+      },
+      "سادسة ابتدائي": {
+        "عربي": {
+          title: "كان وأخواتها وأثرها على الجملة الاسمية",
+          explain: "كان وأخواتها (مثل: أصبح، أمسى، صار، ليس) أفعال ناسخة بتدخل على الجملة الاسمية؛ ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها. المعنى بيتغير حسب الفعل: مثلاً (صار) بتدل على التحول.",
+          example: "١) الأصل: (الجوُ معتدلٌ). ٢) أدخل (أصبح): (أصبحَ الجوُ معتدلًا) -> الجوُ اسم أصبح مرفوع، ومعتدلًا خبر أصبح منصوب.",
+          activity: "حوّل ٣ جمل اسمية بإدخال فعل من أخوات (كان) مرة، و(ليس) مرة، واضبط آخر الكلمتين.",
+          q: "ما ضبط كلمة (مجتهدًا) في جملة: (كانَ الطالبُ مجتهدًا)؟",
+          opts: ["خبر كان منصوب بالفتحة", "مبتدأ مرفوع بالضمة", "اسم مجرور بالكسرة"],
+          ans: 0
+        },
+        "رياضيات": {
+          title: "النسبة والتناسب وتطبيقاتهما في الحياة",
+          explain: "النسبة هي مقارنة بين كميتين من نفس النوع والوحدة باستخدام القسمة، زي نسبة عدد البنات لعدد البنين في الفصل. ولازم نبسّط النسبة لأبسط صورة بالقسمة على العامل المشترك الأكبر.",
+          example: "١) فصل فيه ١٢ ولدًا و١٨ بنتًا. ٢) النسبة = ١٢ : ١٨. ٣) اقسم الطرفين على ٦ -> ٢ : ٣.",
+          activity: "احسب نسبة مساحة زرع في قطعتين أو نسبة عدد كتب لعدد دفاتر معاك وبسّطها.",
+          q: "أبسط صورة للنسبة (١٠ : ١٥) هي:",
+          opts: ["٢ : ٣", "٣ : ٢", "٥ : ١٠"],
+          ans: 0
+        },
+        "علوم": {
+          title: "الخلية كوحدة بناء الكائن الحي والأنظمة الحيوية",
+          explain: "الخلية هي أصغر وحدة بناء في جسم الكائن الحي، وبتتجمع الخلايا المتشابهة لتكوين نسيج، ثم عضو، ثم جهاز. الخلايا النباتية فيها جدار خلوي وبلاستيدات خضراء مش موجودة في الخلية الحيوانية.",
+          example: "١) خلية عضلية -> نسيج عضلي -> قلب -> جهاز دوري. ٢) البلاستيدات الخضراء تساعد النبات في البناء الضوئي.",
+          activity: "ارسم مخططًا بسيطًا يوضح التدرج من (الخلية) إلى (الجسم الكامل) واكتب مثالًا لكل مستوى.",
+          q: "أي تركيب يوجد في الخلية النباتية ولا يوجد في الخلية الحيوانية؟",
+          opts: ["الجدار الخلوي والبلاستيدات الخضراء", "الغشاء البلازمي", "النواة"],
+          ans: 0
+        },
+        "دراسات": {
+          title: "البيئات المصرية وتكاملها والمشروعات القومية",
+          explain: "مصر فيها تنوع بيئي (زراعية، ساحلية، صحراوية) والبيئات دي بتكمل بعضها؛ الصحراء بتدينا معادن، والسواحل بتدينا ثروة سمكية، والدلتا والوادي بيدونا محاصيل. والمشروعات القومية بتربط المناطق دي ببعض.",
+          example: "١) ربط القرى الريفية بالطرق والخدمات يسهّل نقل المحاصيل للأسواق. ٢) تنمية الري والترع تحافظ على جودة التربة.",
+          activity: "اذكر تكاملًا واحدًا بين البيئة الزراعية والبيئة الساحلية في جملة واضحة.",
+          q: "ماذا يعني (تكامل البيئات المصرية)؟",
+          opts: ["إمداد كل بيئة للأخرى بما تحتاجه من موارد", "فصل المحافظات دون تبادل", "الاعتماد على بيئة واحدة فقط"],
+          ans: 0
+        },
+        "دين": {
+          title: "الحقوق والواجبات والمسؤولية المجتمعية",
+          explain: "المجتمع القوي بيقوم على توازن الحقوق والواجبات: ليك حق في التعليم والاحترام، وعليك واجب في المحافظة على المرافق والمدرسة والصدق في العمل. المسؤولية بتبدأ من الفرد.",
+          example: "١) الحفاظ على مقاعد الفصل والسبورة واجب يضمن استمرار الخدمة للجميع. ٢) احترام دور الآخرين في الطابور.",
+          activity: "اكتب حقًا واحدًا وواجبًا واحدًا داخل مدرسة العرب والنجاجرة الابتدائية الجديدة.",
+          q: "من صور المسؤولية المجتمعية داخل المدرسة:",
+          opts: ["المحافظة على النظافة والأثاث المدرسي", "كتابة عبارات على الجدران", "إتلاف الكتب"],
+          ans: 0
+        }
+      }
+    };
+
+    const SURAHS = [
+      [78,"النبأ"],[79,"النازعات"],[80,"عبس"],[81,"التكوير"],[82,"الانفطار"],[83,"المطففين"],
+      [84,"الانشقاق"],[85,"البروج"],[86,"الطارق"],[87,"الأعلى"],[88,"الغاشية"],[89,"الفجر"],
+      [90,"البلد"],[91,"الشمس"],[92,"الليل"],[93,"الضحى"],[94,"الشرح"],[95,"التين"],
+      [96,"العلق"],[97,"القدر"],[98,"البينة"],[99,"الزلزلة"],[100,"العاديات"],[101,"القارعة"],
+      [102,"التكاثر"],[103,"العصر"],[104,"الهمزة"],[105,"الفيل"],[106,"قريش"],[107,"الماعون"],
+      [108,"الكوثر"],[109,"الكافرون"],[110,"النصر"],[111,"المسد"],[112,"الإخلاص"],[113,"الفلق"],[114,"الناس"]
+    ];
+
+    let isFamilyMode = true;
+    let stars = Number(localStorage.getItem("school_stars") || 0);
+
+    function updateStarsUI() {
+      localStorage.setItem("school_stars", stars);
+      document.getElementById("starsBadge").textContent = `⭐ ${stars} نجمة`;
+    }
+
+    function addStars(n) { stars += n; updateStarsUI(); }
+    function resetStars() { stars = 0; updateStarsUI(); }
+
+    function toggleMode() {
+      isFamilyMode = !isFamilyMode;
+      document.getElementById("modeBtn").textContent = isFamilyMode ? "نسخة العيلة" : "نسخة عامة";
+      renderHero();
+    }
+
+    function renderHero() {
+      const el = document.getElementById("heroBanner");
+      if (isFamilyMode) {
+        el.innerHTML = `<div class="stars">👑 نسخة العيلة — أبطال المدرسة</div><p style="margin:6px 0 0;">أهلاً بأبطالنا: ${FAMILY_HEROES}</p>`;
+      } else {
+        el.innerHTML = `<div class="stars">🏫 النسخة العامة للمدرسة</div><p style="margin:6px 0 0;">مرحبًا بجميع طلاب مدرسة العرب والنجاجرة الابتدائية الجديدة بالمراشدة في بيئة تعليمية متساوية للجميع.</p>`;
+      }
+    }
+
+    function openTab(id) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (AUDIO_FILES[id]) playSectionAudio(id, "");
+    }
+
+    function playSectionAudio(key, fallbackText) {
+      const player = document.getElementById("sectionAudio");
+      const src = AUDIO_FILES[key];
+      if (src) {
+        player.src = src;
+        player.play().catch(() => {
+          if (fallbackText) speakFallback(fallbackText);
+        });
+      } else if (fallbackText) {
+        speakFallback(fallbackText);
+      }
+    }
+
+    function speakFallback(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "ar-EG";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
+    }
+
+    function testAudio() {
+      playSectionAudio("welcome", "أهلاً بكم في مدرسة العرب والنجاجرة الابتدائية الجديدة بالمراشدة.");
+    }
+
+    function initCurriculum() {
+      const grades = ["KG1","KG2","أولى ابتدائي","تانية ابتدائي","تالتة ابتدائي","رابعة ابتدائي","خامسة ابتدائي","سادسة ابتدائي"];
+      const gSel = document.getElementById("gradeSelect");
+      gSel.innerHTML = grades.map(g => `<option value="${g}">${g}</option>`).join("");
+      gSel.value = "أولى ابتدائي";
+      renderSubjects();
+    }
+
+    function renderSubjects() {
+      const g = document.getElementById("gradeSelect").value;
+      const subs = CURRICULUM[g] ? Object.keys(CURRICULUM[g]) : ["عربي"];
+      const sSel = document.getElementById("subjectSelect");
+      sSel.innerHTML = subs.map(s => `<option value="${s}">${s}</option>`).join("");
+      renderLesson();
+    }
+
+    function renderLesson() {
+      const g = document.getElementById("gradeSelect").value;
+      const s = document.getElementById("subjectSelect").value;
+      const data = CURRICULUM[g]?.[s];
+      if (!data) return;
+      document.getElementById("lessonContainer").innerHTML = `
+        <h3>${data.title}</h3>
+        <p><strong>الشرح:</strong> ${data.explain}</p>
+        <p><strong>مثال محلول خطوة بخطوة:</strong> ${data.example}</p>
+        <p><strong>نشاط عملي:</strong> ${data.activity}</p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:12px 0;">
+        <p><strong>سؤال من الدرس:</strong> ${data.q}</p>
+        ${data.opts.map((o, i) => `<button class="quiz-opt" onclick="checkQuiz(this, ${i === data.ans})">${o}</button>`).join("")}
+      `;
+    }
+
+    function checkQuiz(btn, ok) {
+      btn.classList.add(ok ? "correct" : "wrong");
+      if (ok) addStars(3);
+    }
+
+    function initGame() {
+      const area = document.getElementById("gameArea");
+      area.innerHTML = `
+        <p><strong>تحدي اليوم:</strong> ٩ - ٤ = ؟</p>
+        <button class="quiz-opt" onclick="checkQuiz(this, false)">٤</button>
+        <button class="quiz-opt" onclick="checkQuiz(this, true)">٥</button>
+        <button class="quiz-opt" onclick="checkQuiz(this, false)">٦</button>
+      `;
+    }
+
+    function initQuran() {
+      const sel = document.getElementById("surahSelect");
+      sel.innerHTML = SURAHS.map(([num, name]) => `<option value="${num}">${num} - ${name}</option>`).join("");
+      loadSurah();
+    }
+
+    function loadSurah() {
+      const num = String(document.getElementById("surahSelect").value).padStart(3, "0");
+      document.getElementById("quranPlayer").src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;
+    }
+
+    function unlockAdmin() {
+      const pass = document.getElementById("adminPass").value.trim();
+      if (pass === "1991") {
+        document.getElementById("adminPanel").style.display = "block";
+      } else {
+        alert("كلمة المرور غير صحيحة");
+      }
+    }
+
+    renderHero();
+    updateStarsUI();
+    initCurriculum();
+    initGame();
+    initQuran();
+  </script>
+</body>
+</html>
